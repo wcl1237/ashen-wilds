@@ -1,47 +1,51 @@
-extends SceneTree
-## Scene builder for Main scene
-## Run: timeout 60 godot --headless --script scenes/build_main.gd
+extends Node2D
+## res://scenes/build_main.gd
+## 主场景构建脚本 - 初始化所有系统连接
 
-func _initialize() -> void:
-	var root := Node2D.new()
-	root.name = "Main"
-	
-	# World (loads from scene)
-	var world := preload("res://scenes/world.tscn").instantiate()
-	world.name = "World"
-	root.add_child(world)
-	
-	# Player (loads from scene)
-	var player := preload("res://scenes/player.tscn").instantiate()
-	player.name = "Player"
-	player.position = Vector2(0, 0)  # Will be set by WorldGenerator
-	root.add_child(player)
-	
-	# Camera2D
-	var camera := Camera2D.new()
-	camera.name = "Camera"
-	camera.position = Vector2(0, 0)
-	camera.zoom = Vector2(2, 2)  # 2x zoom for pixel art
-	camera.position_smoothing_enabled = true
-	camera.position_smoothing_speed = 8.0
-	player.add_child(camera)
-	
-	# UI (loads from scene)
-	var ui := preload("res://scenes/ui.tscn").instantiate()
-	ui.name = "UI"
-	root.add_child(ui)
-	
-	# Save
-	_set_owners(root, root)
-	var packed := PackedScene.new()
-	packed.pack(root)
-	ResourceSaver.save(packed, "res://scenes/main.tscn")
-	print("Saved: res://scenes/main.tscn")
-	quit(0)
+@onready var day_night_cycle: Node = $DayNightCycle
+@onready var sky_background: ColorRect = $SkyBackground
+@onready var world_environment: WorldEnvironment = $WorldEnvironment
 
 
-func _set_owners(node: Node, owner: Node) -> void:
-	for c in node.get_children():
-		c.owner = owner
-		if c.scene_file_path.is_empty():
-			_set_owners(c, owner)
+func _ready() -> void:
+	print("主场景初始化...")
+	
+	# 创建环境
+	_setup_environment()
+	
+	# 注册到 GameManager
+	await get_tree().process_frame
+	_register_systems()
+	
+	print("主场景初始化完成")
+
+
+func _setup_environment() -> void:
+	# 创建 WorldEnvironment 的环境资源
+	var env := Environment.new()
+	env.background_mode = Environment.BG_CLEAR_COLOR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1, 1, 0.95)
+	env.ambient_light_energy = 0.6
+	
+	if world_environment:
+		world_environment.environment = env
+	
+	# 注册天空背景到昼夜系统
+	if day_night_cycle and sky_background:
+		day_night_cycle.register_sky_rect(sky_background)
+	
+	# 注册环境到昼夜系统
+	if day_night_cycle and world_environment:
+		day_night_cycle.register_environment(world_environment)
+
+
+func _register_systems() -> void:
+	# 注册昼夜系统到 GameManager
+	if GameManager and day_night_cycle:
+		GameManager.register_day_night_cycle(day_night_cycle)
+	
+	# 设置击杀数 HUD 标签
+	var ui_node = get_node_or_null("UI")
+	if GameManager and ui_node:
+		GameManager.setup_kill_label(ui_node)
