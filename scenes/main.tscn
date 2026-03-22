@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="1_jyhfs"]
+[ext_resource type="Script" path="res://scripts/world_generator.gd" id="2_tbgi4"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_tefeu"]
+[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="4_o6xl0"]
+
+[node name="Main" type="Node2D" unique_id=1284072323]
+
+[node name="World" type="Node2D" parent="." unique_id=1112357085 node_paths=PackedStringArray("tilemap") instance=ExtResource("1_jyhfs")]
+script = ExtResource("2_tbgi4")
+tilemap = NodePath("TileMap")
+noise_scale = 0.08
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=213011112 instance=ExtResource("3_tefeu")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2000045884 instance=ExtResource("4_o6xl0")]
+layer = 10
