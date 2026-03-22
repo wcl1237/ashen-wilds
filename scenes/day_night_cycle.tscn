@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[node name="DayNightCycle" type="Node"]
+
+[node name="SkyBackground" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0.53, 0.81, 0.92, 1)
+mouse_filter = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[resource type="Environment" id="env_main"]
+background_mode = 0
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 0.95, 1)
+ambient_light_energy = 0.6

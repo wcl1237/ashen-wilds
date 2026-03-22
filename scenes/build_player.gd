@@ -1,6 +1,6 @@
 extends SceneTree
 ## Scene builder for Player scene
-## Run: timeout 60 godot --headless --script scenes/build_player.gd
+## Run: godot --headless --script scenes/build_player.gd
 
 func _initialize() -> void:
 	var root := CharacterBody2D.new()
@@ -18,16 +18,15 @@ func _initialize() -> void:
 	collision.position = Vector2(0, 1)  # Slight offset for feet
 	root.add_child(collision)
 	
-	# Sprite2D for player graphics
+	# Sprite2D for player graphics (using pixel art sprite)
 	var sprite := Sprite2D.new()
 	sprite.name = "Sprite2D"
-	# Create a simple placeholder sprite (16x16 yellow square for now)
-	var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-	img.fill(Color(1.0, 0.8, 0.2, 1.0))  # Yellow
-	var texture := ImageTexture.create_from_image(img)
-	sprite.texture = texture
+	sprite.texture = load("res://assets/img/player/player.png")
 	sprite.centered = true
 	sprite.position = Vector2(0, 0)
+	# Set region to show first frame (16x16)
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(0, 0, 16, 16)
 	root.add_child(sprite)
 	
 	# HitBox for attacks (Area2D)

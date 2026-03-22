@@ -1,6 +1,6 @@
 extends SceneTree
 ## Scene builder for UI scene
-## Run: timeout 60 godot --headless --script scenes/build_ui.gd
+## Run: godot --headless --script scenes/build_ui.gd
 
 func _initialize() -> void:
 	var root := CanvasLayer.new()
@@ -21,30 +21,29 @@ func _initialize() -> void:
 	control.add_child(health_container)
 	
 	# Create heart icons (3 hearts = 100 HP, each heart = ~33 HP)
+	var heart_texture := load("res://assets/img/ui/heart.png")
 	for i in range(3):
 		var heart := TextureRect.new()
 		heart.name = "Heart" + str(i)
-		# Create placeholder heart texture (16x16 red square)
-		var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-		img.fill(Color(1.0, 0.2, 0.2, 1.0))  # Red
-		var texture := ImageTexture.create_from_image(img)
-		heart.texture = texture
+		heart.texture = heart_texture
 		heart.custom_minimum_size = Vector2(16, 16)
 		heart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		health_container.add_child(heart)
 	
-	# Stamina bar (below health)
+	# Stamina bar container (below health)
 	var stamina_container := MarginContainer.new()
 	stamina_container.name = "StaminaContainer"
 	stamina_container.position = Vector2(20, 45)
 	control.add_child(stamina_container)
 	
+	# Background for stamina bar
 	var stamina_bg := ColorRect.new()
 	stamina_bg.name = "StaminaBg"
 	stamina_bg.color = Color(0.2, 0.2, 0.2, 1.0)
 	stamina_bg.custom_minimum_size = Vector2(100, 10)
 	stamina_container.add_child(stamina_bg)
 	
+	# Stamina progress bar
 	var stamina_bar := ProgressBar.new()
 	stamina_bar.name = "StaminaBar"
 	stamina_bar.position = Vector2(20, 45)

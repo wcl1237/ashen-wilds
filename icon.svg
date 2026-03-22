@@ -1,0 +1,5 @@
+<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" fill="#2a2a3a"/>
+  <rect x="16" y="16" width="96" height="96" fill="#4a4a5a" rx="8"/>
+  <text x="64" y="80" font-size="48" text-anchor="middle" fill="#f0f0f0">AW</text>
+</svg>

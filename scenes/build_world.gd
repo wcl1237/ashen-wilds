@@ -10,8 +10,8 @@ func _initialize() -> void:
 	var tilemap := TileMap.new()
 	tilemap.name = "TileMap"
 	
-	# Create a TileSet programmatically
-	var tileset := _create_tileset()
+	# Load the pixel art tileset
+	var tileset := _create_tileset_from_image("res://assets/img/tiles/tileset.png")
 	tilemap.tile_set = tileset
 	
 	root.add_child(tilemap)
@@ -32,34 +32,27 @@ func _initialize() -> void:
 	quit(0)
 
 
-func _create_tileset() -> TileSet:
+func _create_tileset_from_image(image_path: String) -> TileSet:
 	var tileset := TileSet.new()
 	tileset.tile_size = Vector2i(16, 16)
 	
-	# Create placeholder tiles with simple colors
-	# Water, Sand, Grass, Dirt, Stone
-	var colors := [
-		Color(0.2, 0.4, 0.8),   # Water - blue
-		Color(0.9, 0.8, 0.5),   # Sand - yellow
-		Color(0.3, 0.6, 0.2),   # Grass - green
-		Color(0.5, 0.35, 0.2),  # Dirt - brown
-		Color(0.5, 0.5, 0.5),   # Stone - gray
-	]
+	# Load the tileset image
+	var texture := load(image_path)
+	if texture == null:
+		push_error("Failed to load tileset: " + image_path)
+		return tileset
 	
+	# Create a single atlas source from the tileset image
+	var source := TileSetAtlasSource.new()
+	source.texture = texture
+	source.texture_region_size = Vector2i(16, 16)
+	
+	# The tileset has 5 tiles in a row (80px wide / 16px = 5 tiles)
+	# Create tiles for each terrain type
 	for i in range(5):
-		var source := TileSetAtlasSource.new()
-		# Create a placeholder texture (16x16 colored square)
-		var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-		img.fill(colors[i])
-		var texture := ImageTexture.create_from_image(img)
-		source.texture = texture
-		source.texture_region_size = Vector2i(16, 16)
-		
-		# Define the single tile in the atlas (at 0,0)
-		# create_tile takes Vector2i position
-		source.create_tile(Vector2i(0, 0))
-		
-		tileset.add_source(source, i)
+		source.create_tile(Vector2i(i, 0))
+	
+	tileset.add_source(source, 0)
 	
 	return tileset
 

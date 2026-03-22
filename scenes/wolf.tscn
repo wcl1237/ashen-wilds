@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wolf_ai.gd" id="1_jrowp"]
+[ext_resource type="Script" path="res://scripts/territory_marker.gd" id="2_3a5b2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aexq3"]
+height = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0rve"]
+bg_color = Color(0.15, 0.05, 0.05, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mf2yl"]
+bg_color = Color(0.9, 0.1, 0.1, 1)
+
+[node name="Wolf" type="CharacterBody2D" unique_id=830842782]
+script = ExtResource("1_jrowp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1727399857]
+shape = SubResource("CapsuleShape2D_aexq3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=295947620]
+z_index = 2
+
+[node name="HPBar" type="ProgressBar" parent="." unique_id=310356318]
+z_index = 5
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 20.0
+offset_bottom = -5.0
+theme_override_styles/background = SubResource("StyleBoxFlat_l0rve")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mf2yl")
+max_value = 60.0
+value = 60.0
+show_percentage = false
+
+[node name="AlertLabel" type="Label" parent="." unique_id=289770313]
+visible = false
+z_index = 6
+offset_left = -6.0
+offset_top = -52.0
+offset_right = 14.0
+offset_bottom = -28.0
+text = "!"
+
+[node name="HowlLabel" type="Label" parent="." unique_id=735898186]
+visible = false
+z_index = 6
+offset_left = -20.0
+offset_top = -66.0
+offset_right = 50.0
+offset_bottom = -43.0
+text = "Awoooo!"
+
+[node name="TerritoryMarker" type="Node2D" parent="." unique_id=1403482710]
+z_index = -1
+script = ExtResource("2_3a5b2")

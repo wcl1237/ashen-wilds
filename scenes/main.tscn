@@ -1,18 +1,70 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/world.tscn" id="1_jyhfs"]
-[ext_resource type="Script" path="res://scripts/world_generator.gd" id="2_tbgi4"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_tefeu"]
 [ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="4_o6xl0"]
+[ext_resource type="PackedScene" path="res://scenes/inventory_ui.tscn" id="5_inventory"]
+[ext_resource type="Script" path="res://scripts/day_night_cycle.gd" id="6_daynight"]
+[ext_resource type="Script" path="res://scenes/build_main.gd" id="7_build"]
+[ext_resource type="PackedScene" path="res://scenes/follower.tscn" id="8_follower"]
+[ext_resource type="PackedScene" path="res://scenes/slime.tscn" id="9_slime"]
+[ext_resource type="PackedScene" path="res://scenes/wolf.tscn" id="10_wolf"]
 
-[node name="Main" type="Node2D" unique_id=1284072323]
+[node name="Main" type="Node2D"]
+script = ExtResource("7_build")
 
-[node name="World" type="Node2D" parent="." unique_id=1112357085 node_paths=PackedStringArray("tilemap") instance=ExtResource("1_jyhfs")]
-script = ExtResource("2_tbgi4")
-tilemap = NodePath("TileMap")
-noise_scale = 0.08
+[node name="SkyBackground" type="ColorRect" parent="."]
+z_index = -100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.53, 0.81, 0.92, 1)
+mouse_filter = 2
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=213011112 instance=ExtResource("3_tefeu")]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=2000045884 instance=ExtResource("4_o6xl0")]
-layer = 10
+[node name="DayNightCycle" type="Node" parent="."]
+script = ExtResource("6_daynight")
+
+[node name="World" parent="." instance=ExtResource("1_jyhfs")]
+
+[node name="Player" parent="." instance=ExtResource("3_tefeu")]
+position = Vector2(0, 0)
+
+[node name="UI" parent="." instance=ExtResource("4_o6xl0")]
+
+[node name="InventoryUI" parent="." instance=ExtResource("5_inventory")]
+
+[node name="Ember" parent="." instance=ExtResource("8_follower")]
+position = Vector2(50, 30)
+follower_name = "Ember"
+
+[node name="Ash" parent="." instance=ExtResource("8_follower")]
+position = Vector2(-50, 30)
+follower_name = "Ash"
+
+[node name="Slime1" parent="." instance=ExtResource("9_slime")]
+position = Vector2(200, 100)
+
+[node name="Slime2" parent="." instance=ExtResource("9_slime")]
+position = Vector2(-200, 150)
+
+[node name="Slime3" parent="." instance=ExtResource("9_slime")]
+position = Vector2(300, -100)
+
+[node name="Slime4" parent="." instance=ExtResource("9_slime")]
+position = Vector2(-150, -200)
+
+[node name="Slime5" parent="." instance=ExtResource("9_slime")]
+position = Vector2(400, 200)
+
+[node name="Wolf1" parent="." instance=ExtResource("10_wolf")]
+position = Vector2(-400, -200)
+
+[node name="Wolf2" parent="." instance=ExtResource("10_wolf")]
+position = Vector2(500, 300)
+
+[node name="Wolf3" parent="." instance=ExtResource("10_wolf")]
+position = Vector2(-100, 400)
